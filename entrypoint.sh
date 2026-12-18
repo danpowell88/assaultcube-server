@@ -13,4 +13,5 @@ set -- -f"$PORT" -c"$MAXCLIENTS" -n"$NAME" -Y"$(cat config/serverkey)" -rconfig/
 [ -n "$MOTD" ] && set -- "$@" -o"$MOTD"
 [ "$MASTER" = "1" ] && set -- "$@" -m
 # EXTRA_ARGS: additional switches, see docs/commandline.html (word-split on purpose)
-exec /opt/ac/bin_unix/linux_64_server "$@" $EXTRA_ARGS
+# stdbuf: the server uses buffered stdio; line-buffer it so docker logs (and log watchers) see lines immediately
+exec stdbuf -oL -eL /opt/ac/bin_unix/linux_64_server "$@" $EXTRA_ARGS
