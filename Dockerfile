@@ -1,8 +1,8 @@
 # AssaultCube 1.3.0.2 dedicated server, from the official release tarball (open source; content freely distributable).
 FROM debian:trixie-slim AS fetch
 ARG AC_URL=https://github.com/assaultcube/AC/releases/download/v1.3.0.2/AssaultCube_v1.3.0.2_LockdownEdition_RC1.tar.bz2
-# Set after the first build (printed in the log); empty = not checked.
-ARG AC_SHA256=
+# sha256 of the official tarball (checked at build time).
+ARG AC_SHA256=9b3118e7929253f0114fa06cad8310faab646d177b4660406011152f34086b55
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl bzip2 && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL -o /ac.tar.bz2 "$AC_URL" && sha256sum /ac.tar.bz2 && \
     if [ -n "$AC_SHA256" ]; then echo "$AC_SHA256  /ac.tar.bz2" | sha256sum -c -; fi && \
